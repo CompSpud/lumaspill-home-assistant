@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "You need the address and key from the TV:\n\n1. Open **Lumaspill** on the TV.\n2. Press down on the remote until you reach the **Home Assistant** section.\n3. Turn on **Allow control**. The address and key appear just below it.",
+        "data": { "host": "Address", "api_key": "Key" },
+        "data_description": {
+          "host": "The Address row under Home Assistant in Lumaspill, for example 192.168.1.50.",
+          "api_key": "The Key row, just below Address. If it says Off, turn on Allow control first. Capitals do not matter."
+        }
+      },
+      "reconfigure": {
+        "description": "On the TV, open **Lumaspill** and press down to the **Home Assistant** section. The address and key are just below **Allow control**.",
+        "data": { "host": "Address", "api_key": "Key" },
+        "data_description": {
+          "host": "Change this if the TV has a new address.",
+          "api_key": "Change this if Lumaspill was reinstalled, as it then has a new key."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The TV did not answer. Check that the TV is on, the address is right, and Allow control is on in Lumaspill.",
+      "invalid_auth": "The TV refused the key. Check it against the Key row under Home Assistant in Lumaspill on the TV."
+    },
+    "abort": {
+      "already_configured": "This TV has already been added.",
+      "reconfigure_successful": "The TV's details have been updated."
+    }
+  }
+}
