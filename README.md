@@ -6,7 +6,7 @@ Turn your TV's screen-matching lights on and off from Home Assistant.
 
 ## Install
 
-**1. Download it**, then restart Home Assistant when asked.
+**1. Install it.** Press the button, choose **Add**, then **Install**, and restart Home Assistant.
 
 [![Open Lumaspill in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=CompSpud&repository=lumaspill-home-assistant&category=integration)
 
@@ -21,7 +21,7 @@ It asks for an address and a key. Both are on the TV:
 3. Turn on **Allow control**. The address and key appear just below it.
 
 <details>
-<summary>Installing without HACS</summary>
+<summary>Installing by hand</summary>
 
 Copy `custom_components/lumaspill` into the `custom_components` folder next to your `configuration.yaml`, then restart Home Assistant and go to step 2.
 
@@ -31,7 +31,7 @@ Copy `custom_components/lumaspill` into the `custom_components` folder next to y
 
 - Lumaspill running on the TV, with WLED lights already set up in it.
 - Home Assistant 2026.3 or later, on the same network as the TV.
-- For the button above, [HACS](https://www.hacs.xyz/).
+- For the install button, the Marketplace built into Home Assistant 2026.11 and later. On older versions, install [HACS](https://www.hacs.xyz/) first.
 
 ## Dashboard card
 
