@@ -17,7 +17,7 @@ Turn your TV's screen-matching lights on and off from Home Assistant.
 It asks for an address and a key. Both are on the TV:
 
 1. Open Lumaspill on the TV.
-2. Press down on the remote until you reach the **Home Assistant** section.
+2. Press down on the remote until you reach the **Home Assistant and phone** section.
 3. Turn on **Allow control**. The address and key appear just below it.
 
 <details>
@@ -35,38 +35,42 @@ Copy `custom_components/lumaspill` into the `custom_components` folder next to y
 
 ## Dashboard card
 
-This puts everything on one card: WLED's brightness slider, its colour wheel when you tap the icon, and a **Match screen** button. It needs [Bubble Card](https://github.com/Clooos/Bubble-Card) and Home Assistant's own WLED integration.
+This card shows whether the lights are matching the picture, and tapping it turns that on or off. The **Colour** button opens WLED's own brightness, colour wheel and effects. It needs [Bubble Card](https://github.com/Clooos/Bubble-Card) and Home Assistant's own WLED integration.
 
 On your dashboard, choose Edit > Add card > Manual and paste:
 
 ```yaml
 type: custom:bubble-card
 card_type: button
-button_type: slider
-entity: light.wled # your WLED light
+button_type: switch
+entity: switch.lumaspill # your Lumaspill switch
 name: TV lights
-icon: mdi:led-strip-variant
+icon: mdi:television-ambient-light
 show_state: true
 tap_action:
   action: more-info
+button_action:
+  tap_action:
+    action: toggle
 sub_button:
-  - entity: switch.lumaspill # your Lumaspill switch
-    name: Match screen
-    icon: mdi:television-ambient-light
+  - entity: light.wled # your WLED light
+    name: Colour
+    icon: mdi:palette
     show_name: true
     tap_action:
-      action: toggle
+      action: more-info
 ```
 
 Change the two entity names to yours. If you chose a room for the TV, the switch has the room first, as in `switch.bedroom_lumaspill`.
 
-While Match screen is on, the picture replaces WLED's own colour. Turn it off and WLED takes over again.
+While the TV lights are on, the picture replaces WLED's own colour. Turn them off to use the colour you set in WLED.
 
 ## If it does not work
 
 - **The TV did not answer:** check that the TV is on, Allow control is on, and the address matches. Reserving the TV's address in your router stops it changing.
 - **The TV refused the key:** reinstalling Lumaspill makes a new key. Enter it with Reconfigure, on Lumaspill's page under Devices & services.
 - **The switch does nothing after a TV restart:** open Lumaspill and press Start once.
+- **WLED's own light says it is off while the lights are on:** that is normal while the TV controls them. The Lumaspill switch shows the real state.
 
 ## Privacy
 
