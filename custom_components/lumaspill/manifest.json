@@ -3,10 +3,12 @@
   "name": "Lumaspill",
   "codeowners": ["@CompSpud"],
   "config_flow": true,
+  "dependencies": ["webhook"],
   "documentation": "https://github.com/CompSpud/lumaspill-home-assistant",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/CompSpud/lumaspill-home-assistant/issues",
   "requirements": [],
-  "version": "1.0.0"
+  "version": "1.2.1",
+  "zeroconf": ["_lumaspill._tcp.local."]
 }

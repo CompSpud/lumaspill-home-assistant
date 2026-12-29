@@ -1,12 +1,20 @@
 {
   "config": {
+    "flow_title": "{name}",
+    "progress": {
+      "pair": "Look at the TV. If it shows the code **{code}**, choose **Allow** with the remote.\n\nIf the code is different, choose **Deny**."
+    },
     "step": {
+      "confirm": {
+        "title": "Connect to {name}",
+        "description": "Turn the TV on, then select Submit. The TV at {host} will ask you to allow Home Assistant."
+      },
       "user": {
-        "description": "You need the address and key from the TV:\n\n1. Open **Lumaspill** on the TV.\n2. Press down on the remote until you reach the **Home Assistant** section.\n3. Turn on **Allow control**. The address and key appear just below it.",
-        "data": { "host": "Address", "api_key": "Key" },
+        "description": "On the TV, open **Lumaspill**, press down to the **Home Assistant** section and turn on **Allow control**. The address appears just below it.\n\nLeave the key empty and the TV will ask you to allow Home Assistant instead.",
+        "data": { "host": "Address", "api_key": "Key (optional)" },
         "data_description": {
           "host": "The Address row under Home Assistant in Lumaspill, for example 192.168.1.50.",
-          "api_key": "The Key row, just below Address. If it says Off, turn on Allow control first. Capitals do not matter."
+          "api_key": "The Key row, just below Address. Capitals do not matter."
         }
       },
       "reconfigure": {
@@ -20,10 +28,18 @@
     },
     "error": {
       "cannot_connect": "The TV did not answer. Check that the TV is on, the address is right, and Allow control is on in Lumaspill.",
-      "invalid_auth": "The TV refused the key. Check it against the Key row under Home Assistant in Lumaspill on the TV."
+      "invalid_auth": "The TV refused the key. Check it against the Key row under Home Assistant in Lumaspill on the TV.",
+      "open_app": "This TV can only ask while Lumaspill is open. Open Lumaspill on the TV, then try again.",
+      "pairing_busy": "The TV is not taking new requests just now. Close any request on its screen, wait a minute, then try again.",
+      "pairing_denied": "The request was denied on the TV.",
+      "pairing_expired": "The TV got no answer in time. Try again, then choose Allow with the remote.",
+      "pairing_unsupported": "This version of Lumaspill cannot ask on the TV. Update it, or add the TV by typing its address and key."
     },
     "abort": {
       "already_configured": "This TV has already been added.",
+      "already_in_progress": "This TV is already being added.",
+      "cannot_connect": "The TV did not announce an address Home Assistant can use.",
+      "reauth_successful": "Home Assistant can control the TV again.",
       "reconfigure_successful": "The TV's details have been updated."
     }
   }
