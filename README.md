@@ -37,7 +37,7 @@ Open Lumaspill in the Marketplace, or HACS, choose **Update**, and restart Home 
 
 ## Room lights
 
-Lamps in Home Assistant can match the lights on their side of the TV. **This needs a newer Lumaspill than 1.8, which is not out yet.** Everything else here works with 1.7 and later.
+Lamps in Home Assistant can match the lights on their side of the TV. **This needs Lumaspill 1.9 or later.** Everything else here works with 1.7 and later.
 
 1. On the TV, go to **Room lights > Add a room light > A light in Home Assistant** and choose the lamp.
 2. Set **Where it is**, then choose **Test this light**.
